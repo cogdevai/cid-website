@@ -1,0 +1,193 @@
+:root {
+  color-scheme: light;
+  --paper: #fffaf1;
+  --ink: #232e4d;
+  --muted: #565c72;
+  --line: #e4dccf;
+  --pool: #375fdb;
+  --deep: #244298;
+  --lemon: #ffcb47;
+  --cherry: #e6474c;
+  --mint: #48a581;
+  font-family: ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.58; }
+a { color: var(--deep); text-decoration-thickness: .09em; text-underline-offset: .19em; }
+a:hover { color: var(--pool); }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 4px; }
+.wrap { width: min(64rem, 90%); margin-inline: auto; }
+.skip { position: absolute; top: -10rem; left: 1rem; padding: 1rem; background: white; }
+.skip:focus { top: 1rem; z-index: 1; }
+.masthead, nav, .brand, footer, summary, .button {
+  display: flex;
+  align-items: center;
+}
+.masthead {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.brand, nav a, .button { text-decoration: none; }
+.brand {
+  gap: .75rem;
+  line-height: 1;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 1.55rem;
+  letter-spacing: -.05em;
+}
+.brand small {
+  display: block;
+  margin-top: .25rem;
+  font-size: .79rem;
+  letter-spacing: .01em;
+  font-weight: 700;
+  color: var(--muted);
+}
+/* A small sun with a crescent smile and a ring of short rays. */
+.sun {
+  position: relative;
+  width: 2.85rem;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(var(--lemon) 0deg 10deg, transparent 10deg 30deg);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+}
+.sun::before, .sun::after, .sun i {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+}
+.sun::before { inset: 14%; background: var(--lemon); box-shadow: 0 0 0 2px var(--paper); }
+.sun::after { top: 41%; left: 34%; width: 7%; height: 9%; background: var(--ink); box-shadow: .71rem 0 var(--ink); }
+.sun i { inset: 44% 38% 36%; border-bottom: 2px solid var(--ink); }
+nav { gap: .2rem; }
+nav a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 1rem;
+  border-radius: 2rem;
+  font-weight: 750;
+  color: var(--ink);
+}
+nav a[aria-current] { background: #dcebfe; color: var(--deep); }
+nav a:hover { background: white; }
+.intro { margin-block: clamp(2rem, 6vw, 4.5rem) 2.5rem; }
+h1, h2 { margin: 0; line-height: 1.14; letter-spacing: -.035em; text-wrap: balance; }
+h1 { font-size: clamp(2.35rem, 6vw, 4.15rem); font-weight: 900; letter-spacing: -.055em; }
+h1 span { position: relative; display: inline-block; }
+h1 span::after {
+  position: absolute;
+  content: "";
+  left: -1%;
+  right: -3%;
+  bottom: -.13em;
+  height: .09em;
+  background: var(--lemon);
+  border-radius: 80% 34% 50% 40%;
+  transform: rotate(-2deg);
+}
+h2 { font-size: clamp(1.45rem, 3vw, 1.8rem); font-weight: 850; }
+p { margin: .85rem 0; text-wrap: pretty; }
+.intro p { color: var(--muted); font-size: 1.08rem; margin-top: 1.2rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; align-items: start; gap: 7%; }
+.content { font-size: 1.0625rem; }
+section + section { margin-top: 2.6rem; }
+article section + section { margin-top: 2rem; }
+details { border-bottom: 1px solid var(--line); }
+h2 + details { margin-top: .8rem; }
+summary {
+  list-style: none;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  font-weight: 750;
+  line-height: 1.35;
+  padding: 1.15rem 0;
+}
+summary::-webkit-details-marker { display: none; }
+summary::after {
+  content: "";
+  flex: 0 0 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--deep), var(--deep)) center / .8rem 2px no-repeat,
+    linear-gradient(var(--deep), var(--deep)) center / 2px .8rem no-repeat,
+    #dcebfe;
+}
+details[open] summary::after { background-size: .8rem 2px, 0 0; }
+summary:hover, details[open] summary { color: var(--deep); }
+details p { margin: 0 0 1rem; }
+details p:last-child { padding-bottom: .35rem; }
+.note {
+  background: #fff0c1;
+  padding: 1.75rem;
+  border-radius: 1.8rem 2.15rem 1.9rem 2.3rem;
+}
+.note h2 { font-size: 1.45rem; }
+.note small { display: block; text-align: center; margin-top: .85rem; overflow-wrap: anywhere; }
+/* Concentric bands form the nested wooden arches from the toy shelf. */
+.arches {
+  display: block;
+  width: 7rem;
+  height: 3.65rem;
+  margin: 0 0 1.35rem;
+  border-radius: 7rem 7rem .22rem .22rem;
+  transform: rotate(-3deg);
+  background: radial-gradient(ellipse 50% 100% at 50% 100%,
+    #fff0c1 0 21%, var(--pool) 22% 39%, #fff0c1 40% 41%,
+    var(--mint) 42% 60%, #fff0c1 61% 62%, #f8ae36 63% 79%,
+    #fff0c1 80% 81%, var(--cherry) 82%);
+}
+.button {
+  justify-content: center;
+  gap: .65rem;
+  background: var(--pool);
+  color: white;
+  box-shadow: 0 4px var(--deep);
+  min-height: 3.15rem;
+  margin-top: 1.2rem;
+  padding: .5rem 1rem;
+  font-weight: 800;
+  border-radius: 3rem;
+}
+.button:hover { color: white; background: #2a51c7; }
+.button:active { transform: translateY(3px); box-shadow: 0 1px var(--deep); }
+footer {
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  border-top: 1px solid var(--line);
+  margin-top: 3.5rem;
+  padding: 1.6rem 0 2.8rem;
+  font-size: .92rem;
+}
+footer span { color: var(--muted); font-weight: 700; margin-right: auto; }
+@media (max-width: 48rem) {
+  .layout { grid-template-columns: 1fr; gap: 2.5rem; }
+  .note { max-width: 33rem; }
+  .button { max-width: 18rem; }
+  .note small { text-align: left; }
+  footer { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 27rem) {
+  .masthead { padding-block: 1rem; gap: .6rem; }
+  .brand { font-size: 1.28rem; gap: .45rem; }
+  .sun { width: 2.4rem; }
+  .sun::after { box-shadow: .6rem 0 var(--ink); }
+  nav a { padding-inline: .62rem; font-size: .93rem; }
+}
+@media print {
+  .wrap { width: 100%; }
+  .layout { display: block; }
+  .masthead nav, .button, .sun, .arches, summary::after, .skip { display: none; }
+  details::details-content { content-visibility: visible; }
+  .note { margin-top: 1.5rem; padding: 0; }
+  .note small { text-align: left; }
+}
